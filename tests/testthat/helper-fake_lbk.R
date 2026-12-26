@@ -45,14 +45,16 @@
 #' # Support for trailing commas
 #' fake_matched(id = "a", )
 #' @noRd
-fake_lbk <- function(sector_classification_system = NULL,
+fake_lbk <- function(id_loan = NULL,
+                     sector_classification_system = NULL,
                      id_ultimate_parent = NULL,
                      name_ultimate_parent = NULL,
                      id_direct_loantaker = NULL,
                      name_direct_loantaker = NULL,
                      sector_classification_direct_loantaker = NULL,
                      ...) {
-  tibble::tibble(
+  out <- tibble::tibble(
+    id_loan = id_loan %||% "L1",
     sector_classification_system = sector_classification_system %||% "NACE",
     id_ultimate_parent = id_ultimate_parent %||% "UP15",
     name_ultimate_parent =
@@ -64,6 +66,12 @@ fake_lbk <- function(sector_classification_system = NULL,
       sector_classification_direct_loantaker %||% "D35.11",
     ...
   )
+
+  if (is.null(id_loan) && nrow(out) > 1L) {
+    out$id_loan <- paste0("L", seq_len(nrow(out)))
+  }
+
+  out
 }
 
 #' See `fake_lbk()`

@@ -104,6 +104,7 @@ test_that("w/ mismatching sector_classification and `by_sector = TRUE` yields
 test_that("w/ row 1 of loanbook and crucial cols yields expected", {
   skip_if_r2dii_data_outdated()
   expected <- tibble(
+    id_loan = "L1",
     sector_classification_system = "NACE",
     id_ultimate_parent = "UP15",
     name_ultimate_parent = "Alpine Knits India Pvt. Limited",
